@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #f6f5f1;
+  --color-paper-alt: #efeee9;
+  --color-paper-soft: #f0efe9;
+  --color-ink: #111318;
+  --color-ink-muted: #525866;
+  --color-navy-accent: #1e2f47;
+  --color-burgundy-accent: #7c2d36;
+}
+
+:root {
+  color-scheme: light;
+  --bg-paper: #f6f5f1;
+  --bg-alt: #efeee9;
+  --ink-primary: #111318;
+  --ink-muted: #525866;
+  --accent-navy: #1e2f47;
+  --accent-burgundy: #7c2d36;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Restrained ~10-12% more spacious desktop feel without forcing browser zoom */
+@media (min-width: 1024px) {
+  html {
+    font-size: 14.25px;
+  }
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  margin: 0;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Surfaces: keep stacked cards free of heavy backdrop-filter for smooth 60fps scrolling */
+.editorial-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(17, 19, 24, 0.09);
+  box-shadow: 0 12px 36px rgba(17, 19, 24, 0.045);
+}
+
+.editorial-nav {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(17, 19, 24, 0.1);
+  box-shadow: 0 10px 30px rgba(17, 19, 24, 0.06);
+}
+
+/* Progressive scroll reveals (re-observed & staggered on every SPA route change) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 580ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-scroll-speed],
+[data-scroll-scale],
+[data-scroll-x] {
+  will-change: transform;
+}
+
+/* Subtle horizontal marquee ribbon */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-shell:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Contact paper plane animations */
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.dash-animated {
+  animation: dash-flow 3.6s linear infinite;
+}
+
+@keyframes plane-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-1.6deg);
+  }
+}
+
+.plane-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plane-bob 5.5s ease-in-out infinite;
+}
+
+@keyframes plane-takeoff {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  18% {
+    transform: translate3d(-14px, 12px, 0) scale(1.02) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(260px, -210px, 0) scale(0.45) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+.plane-launch {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plane-takeoff 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animated hero scroll cue line matching reference site */
+@keyframes scroll-cue-line {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.scroll-cue-line {
+  display: inline-block;
+  width: 52px;
+  height: 1px;
+  background-color: var(--ink-primary);
+  transform-origin: left center;
+  animation: scroll-cue-line 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Focus accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent-navy);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .marquee-track,
+  .dash-animated,
+  .plane-float,
+  .plane-launch,
+  .scroll-cue-line {
+    animation: none !important;
+  }
+
+  .hero-sticky-track {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+
+  [data-parallax],
+  [data-scroll-speed],
+  [data-scroll-scale],
+  [data-scroll-x] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Clean print formatting for résumé & dossiers */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+  }
+
+  .editorial-card {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}
