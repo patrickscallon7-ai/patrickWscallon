@@ -122,12 +122,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </span>
               </h1>
 
-              <p className="mt-6 max-w-2xl text-balance text-[clamp(1.05rem,1.8vw,1.28rem)] leading-[1.55] text-[#525866]">
-                Ambition shaped by purpose. Currently studying at Liberty University, building
-                enduring operations through Chef King&apos;s Table and thoughtful software like Math
-                Compass and Daybook.
-              </p>
-
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href="/about"

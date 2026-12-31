@@ -714,7 +714,6 @@ export interface WorkingPaperDetail {
   playlistAppUri?: string;
   playlistLabel?: string;
   limitationsNote: string;
-  dateDiscrepancyNote?: string;
   journalVolume?: string;
   journalTag?: string;
 }
@@ -759,8 +758,6 @@ export const WORKING_PAPERS: Record<'music' | 'ralph-lauren', WorkingPaperDetail
     playlistWebUrl: 'https://open.spotify.com/playlist/79umGhuJV7tIlBhzvdkQVw',
     playlistAppUri: 'spotify:playlist:79umGhuJV7tIlBhzvdkQVw',
     playlistLabel: 'Listen to the Research Playlist',
-    dateDiscrepancyNote:
-      'Date review note: This website lists the release date as September 20, 2026. The attached PDF currently displays “Nov 20, 2026” on page 1 (and “August 7 to November 20, 2026” on page 2)—left unmodified here for review before altering the original document.',
     limitationsNote:
       'This playlist is not a random sample. It reflects Patrick Scallon’s personal network and social circle, records that a song was shared rather than how strongly each listener values it, and serves as an illustrative snapshot rather than proof. This is an independent working paper—not peer-reviewed or externally published.',
   },
@@ -985,19 +982,61 @@ export const INTEREST_MEDIA = {
     alt: 'Historic Long Room library lined with multi-story wooden bookshelves and marble busts',
     caption: 'The Long Room, Trinity College Dublin — Wikimedia Commons.',
   },
-  newport: {
-    src: '/assets/interests/newport.jpg',
-    alt: 'Coastal stone pathway along the Cliff Walk in Newport, Rhode Island overlooking the Atlantic',
-    caption: 'Newport, Rhode Island — 2026',
-    credit: 'Cliff Walk · Wikimedia Commons',
-  },
-  tokyo: {
-    src: '/assets/interests/tokyo.jpg',
-    alt: 'Main hall of Senso-ji Temple in Asakusa, Tokyo with visitors gathering beneath a blue sky',
-    caption: 'Tokyo, Japan — 2026',
-    credit: 'Senso-ji Temple, Asakusa · Wikimedia Commons',
+  japan: {
+    src: '/assets/aistudio/20261016_141608_442247_e5ce5c96.jpg',
+    alt: 'Sculpted Japanese pine and garden trees framed against a misty mountain forest',
+    caption: 'Misty pines & garden · Japan, 2026',
+    credit: 'Personal photograph',
   },
 } as const;
+
+export const NEWPORT_TRIP_PHOTOS = [
+  {
+    src: '/assets/aistudio/IMG_3988_a72eb7c7.jpg',
+    alt: 'Silhouette sitting on coastal rocks watching sunset beside a lighthouse in Newport, Rhode Island',
+    caption: 'Sunset by the lighthouse · Newport, RI, 2026',
+    credit: 'Personal photograph',
+    objectPosition: 'object-center',
+  },
+  {
+    src: '/assets/aistudio/IMG_4027_7041cf95.jpg',
+    alt: 'Sailboat gliding across golden sunlit water at sunset in Newport, Rhode Island',
+    caption: 'Golden hour sailboat · Newport, RI, 2026',
+    credit: 'Personal photograph',
+    objectPosition: 'object-center',
+  },
+  {
+    src: '/assets/aistudio/IMG_3980_51dd7867.jpg',
+    alt: 'Rocky coastline catching bright afternoon sun over the water in Newport, Rhode Island',
+    caption: 'Rocky coastline · Newport, RI, 2026',
+    credit: 'Personal photograph',
+    objectPosition: 'object-center',
+  },
+] as const;
+
+export const JAPAN_TRIP_PHOTOS = [
+  {
+    src: '/assets/aistudio/20261016_143946_413527_d517fbc4.jpg',
+    alt: 'Five-story red and slate temple pagoda framed under dark wooden eaves in Japan',
+    caption: 'Five-story pagoda · Japan, 2026',
+    credit: 'Personal photograph',
+    objectPosition: 'object-[50%_45%]',
+  },
+  {
+    src: '/assets/aistudio/IMG_5429_7f9f86ab.jpg',
+    alt: 'Iced matcha drink held in front of a covered shopping arcade in Nara, Japan',
+    caption: 'Matcha in a covered shopping arcade · Nara, Japan, 2026',
+    credit: 'Personal photograph',
+    objectPosition: 'object-center',
+  },
+  {
+    src: '/assets/aistudio/20261017_002403_481CA7_2a0df723.jpg',
+    alt: 'Spotted sika deer resting calmly on grass beside a tree-lined park road in Japan',
+    caption: 'Resting sika deer · Japan, 2026',
+    credit: 'Personal photograph',
+    objectPosition: 'object-center',
+  },
+] as const;
 
 export interface ClassicalPiece {
   id: string;

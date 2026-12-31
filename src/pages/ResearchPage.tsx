@@ -190,12 +190,6 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({ onNavigate }) => {
                     <p className="mt-2 text-[14.5px] leading-[1.7] text-[#525866]">
                       {paper.summary}
                     </p>
-
-                    {paper.dateDiscrepancyNote && (
-                      <p className="mt-4 rounded-xl border border-[#7c2d36]/20 bg-[#7c2d36]/[0.045] px-4 py-3 text-[12px] leading-relaxed text-[#7c2d36]">
-                        {paper.dateDiscrepancyNote}
-                      </p>
-                    )}
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#111318]/8 pt-5">

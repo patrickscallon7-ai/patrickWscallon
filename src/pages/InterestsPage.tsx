@@ -1,12 +1,17 @@
 import React from 'react';
 import { BookOpen, Compass, Music, Trophy } from 'lucide-react';
 import { FavoriteBooksSection } from '../components/FavoriteBooksSection';
-import { CLASSICAL_REPERTOIRE, INTEREST_MEDIA } from '../data/portfolioData';
+import {
+  CLASSICAL_REPERTOIRE,
+  INTEREST_MEDIA,
+  JAPAN_TRIP_PHOTOS,
+  NEWPORT_TRIP_PHOTOS,
+} from '../data/portfolioData';
 
 const MARQUEE_PHRASES = [
   'Chess · Arena Candidate Master (ACM)',
   'Reading · Finance, Psychology & Leadership',
-  'Traveling · Newport & Tokyo (2026)',
+  'Traveling · Newport & Japan (2026)',
   'Mozart · Requiem in D minor, K. 626',
   'Holst · Brook Green Suite, H. 190',
   'Bach · Cello Suite No. 1, BWV 1007',
@@ -137,7 +142,7 @@ export const InterestsPage: React.FC = () => {
           </article>
         </section>
 
-        {/* Traveling — Full-width editorial feature with authentic Newport & Tokyo photography */}
+        {/* Traveling — Full-width editorial feature with Newport & personal Japan trip photography */}
         <section
           data-scroll-scale="true"
           className="reveal-item editorial-card mt-8 overflow-hidden rounded-[30px] p-6 sm:p-9"
@@ -158,8 +163,8 @@ export const InterestsPage: React.FC = () => {
                 Traveling pushes me beyond familiar routines and sharpens how I observe places and
                 people. In <strong className="text-[#111318]">2026</strong>, I traveled to both{' '}
                 <strong className="text-[#111318]">Newport, Rhode Island</strong> and{' '}
-                <strong className="text-[#111318]">Tokyo, Japan</strong>—two very different
-                settings that left a lasting impression.
+                <strong className="text-[#111318]">Japan</strong>—two very different settings that
+                left a lasting impression.
               </p>
               <p>
                 I have a deep appreciation for Asian cultures, history, and traditions, and I value
@@ -169,42 +174,80 @@ export const InterestsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <figure>
-              <div className="aspect-[16/10] overflow-hidden rounded-[22px] border border-[#111318]/10 bg-[#1a1c20]">
+          {/* Sub-gallery 01: Newport, Rhode Island — 2026 */}
+          <div className="mt-9">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#111318]/10 pb-2.5">
+              <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#111318]">
+                Newport, Rhode Island — 2026
+              </h3>
+              <span className="font-mono text-[10.5px] tracking-[0.06em] text-[#525866] uppercase">
+                01 · 3 Personal Photographs
+              </span>
+            </div>
+            <div className="mt-5 grid gap-5 sm:grid-cols-3">
+              {NEWPORT_TRIP_PHOTOS.map((photo) => (
+                <figure key={photo.src} className="flex flex-col">
+                  <div className="aspect-[3/4] overflow-hidden rounded-[22px] border border-[#111318]/10 bg-[#1a1c20]">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className={`h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${photo.objectPosition}`}
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 flex flex-col gap-0.5 text-[12.5px]">
+                    <span className="font-semibold text-[#111318]">{photo.caption}</span>
+                    <span className="font-mono text-[10.5px] text-[#525866]">{photo.credit}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          {/* Sub-gallery 02: Japan — 2026 */}
+          <div className="mt-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#111318]/10 pb-2.5">
+              <h3 className="text-[19px] font-semibold tracking-[-0.015em] text-[#111318]">
+                Japan — 2026
+              </h3>
+              <span className="font-mono text-[10.5px] tracking-[0.06em] text-[#525866] uppercase">
+                02 · 4 Personal Photographs
+              </span>
+            </div>
+            <figure className="mt-5">
+              <div className="aspect-[16/10] overflow-hidden rounded-[22px] border border-[#111318]/10 bg-[#1f2933]">
                 <img
-                  src={INTEREST_MEDIA.newport.src}
-                  alt={INTEREST_MEDIA.newport.alt}
+                  src={INTEREST_MEDIA.japan.src}
+                  alt={INTEREST_MEDIA.japan.alt}
                   className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
                 />
               </div>
               <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
                 <span className="font-semibold text-[#111318]">
-                  {INTEREST_MEDIA.newport.caption}
+                  {INTEREST_MEDIA.japan.caption}
                 </span>
                 <span className="font-mono text-[10.5px] text-[#525866]">
-                  {INTEREST_MEDIA.newport.credit}
+                  {INTEREST_MEDIA.japan.credit}
                 </span>
               </figcaption>
             </figure>
 
-            <figure>
-              <div className="aspect-[16/10] overflow-hidden rounded-[22px] border border-[#111318]/10 bg-[#1f2933]">
-                <img
-                  src={INTEREST_MEDIA.tokyo.src}
-                  alt={INTEREST_MEDIA.tokyo.alt}
-                  className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
-                />
-              </div>
-              <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
-                <span className="font-semibold text-[#111318]">
-                  {INTEREST_MEDIA.tokyo.caption}
-                </span>
-                <span className="font-mono text-[10.5px] text-[#525866]">
-                  {INTEREST_MEDIA.tokyo.credit}
-                </span>
-              </figcaption>
-            </figure>
+            <div className="mt-5 grid gap-5 sm:grid-cols-3">
+              {JAPAN_TRIP_PHOTOS.map((photo) => (
+                <figure key={photo.src} className="flex flex-col">
+                  <div className="aspect-[3/4] overflow-hidden rounded-[22px] border border-[#111318]/10 bg-[#1f2933]">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className={`h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${photo.objectPosition}`}
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 flex flex-col gap-0.5 text-[12.5px]">
+                    <span className="font-semibold text-[#111318]">{photo.caption}</span>
+                    <span className="font-mono text-[10.5px] text-[#525866]">{photo.credit}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 

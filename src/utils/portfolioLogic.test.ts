@@ -18,6 +18,8 @@ import {
   CLAUDE_ACADEMY_COURSES,
   CLAUDE_ACADEMY_SUMMARY,
   INTEREST_MEDIA,
+  JAPAN_TRIP_PHOTOS,
+  NEWPORT_TRIP_PHOTOS,
   PROFILE,
   RESEARCH_INTERESTS_COUNT,
   RESEARCH_ITEMS,
@@ -181,6 +183,16 @@ test('strict content & asset integrity checks', () => {
     const mp = path.resolve(process.cwd(), 'public', media.src.replace(/^\//, ''));
     assert.ok(fs.existsSync(mp) && fs.statSync(mp).size > 15000, `Missing interest photo: ${media.src}`);
   }
+  assert.equal(NEWPORT_TRIP_PHOTOS.length, 3);
+  for (const photo of NEWPORT_TRIP_PHOTOS) {
+    const np = path.resolve(process.cwd(), 'public', photo.src.replace(/^\//, ''));
+    assert.ok(fs.existsSync(np) && fs.statSync(np).size > 15000, `Missing Newport trip photo: ${photo.src}`);
+  }
+  assert.equal(JAPAN_TRIP_PHOTOS.length, 3);
+  for (const photo of JAPAN_TRIP_PHOTOS) {
+    const jp = path.resolve(process.cwd(), 'public', photo.src.replace(/^\//, ''));
+    assert.ok(fs.existsSync(jp) && fs.statSync(jp).size > 15000, `Missing Japan trip photo: ${photo.src}`);
+  }
   for (const piece of CLASSICAL_REPERTOIRE) {
     const cp = path.resolve(process.cwd(), 'public', piece.portraitSrc.replace(/^\//, ''));
     assert.ok(fs.existsSync(cp) && fs.statSync(cp).size > 15000, `Missing composer portrait: ${piece.portraitSrc}`);
@@ -290,6 +302,8 @@ test('strict content & asset integrity checks', () => {
       : content;
     assert.equal(/\b(freshman|sophomore|junior|senior|undergraduate degree)\b/i.test(gradeContent), false, `Found grade/degree term in ${file}`);
     assert.equal(/not actual tracked study time/i.test(content), false, `Found removed Claude Academy disclaimer in ${file}`);
+    assert.equal(/Date review note:/i.test(content), false, `Found removed date review note in ${file}`);
+    assert.equal(/dateDiscrepancyNote/i.test(content), false, `Found dateDiscrepancyNote in ${file}`);
     assert.equal(/\brosie\b|\brose\s+ai\b|\brosies\b/i.test(content), false, `Found Rosie/Rose AI in ${file}`);
     assert.equal(/luxury\s+brand\s+strategist/i.test(content), false, `Found Luxury Brand Strategist in ${file}`);
     assert.equal(/luxury\s+brand\s+strategy/i.test(content), false, `Found Luxury Brand Strategy in ${file}`);

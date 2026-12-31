@@ -63,11 +63,6 @@ export const ResearchPaperPage: React.FC<ResearchPaperPageProps> = ({ paperKey, 
             <span>Date: {paper.date}</span>
             <span className="text-[#7c2d36]">{paper.statusNote}</span>
           </div>
-          {paper.dateDiscrepancyNote && (
-            <p className="mt-5 max-w-3xl rounded-xl border border-[#7c2d36]/20 bg-[#7c2d36]/[0.045] px-4 py-3 text-[13px] leading-relaxed text-[#7c2d36]">
-              {paper.dateDiscrepancyNote}
-            </p>
-          )}
           <p className="mt-6 max-w-3xl text-[16.5px] leading-[1.7] text-[#525866]">
             {paper.summary}
           </p>
